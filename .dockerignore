@@ -1,0 +1,16 @@
+.venv/
+venv/
+.git/
+.github/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+mlruns/
+mlflow.db
+*.db
+.DS_Store
+.vscode/
+.idea/

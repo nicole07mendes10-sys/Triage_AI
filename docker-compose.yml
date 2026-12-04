@@ -1,0 +1,32 @@
+services:
+  api:
+    build: .
+    container_name: triageai-api
+    command: uvicorn src.api.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    environment:
+      - TRIAGE_DB_PATH=/app/data_db/triage_history.db
+    volumes:
+      - triage_db:/app/data_db
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  ui:
+    build: .
+    container_name: triageai-ui
+    command: streamlit run src/ui/app.py --server.address=0.0.0.0 --server.port=8501
+    ports:
+      - "8501:8501"
+    environment:
+      - TRIAGE_API_URL=http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  triage_db:
