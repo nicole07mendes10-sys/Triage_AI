@@ -1,0 +1,25 @@
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables
+.env
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Experiment tracking & local databases
+mlruns/
+*.db
+*.sqlite
+*.sqlite3
+
+# macOS & editor files
+.DS_Store
+.vscode/
+.idea/

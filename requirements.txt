@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+streamlit
+scikit-learn
+xgboost
+shap
+pandas
+numpy
+imbalanced-learn
+mlflow
+pytest
+pytest-cov
+httpx
+python-dotenv
+typer
