@@ -1,5 +1,6 @@
 # TriageAI — Automated Flaky Test & Bug Severity Predictor
 
+
 TriageAI classifies failing CI tests as either **FLAKY** or **REAL_BUG** and explains every prediction using per-feature **SHAP** contributions.
 
 ## Architecture Overview
